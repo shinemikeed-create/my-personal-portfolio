@@ -134,106 +134,53 @@ section:not(.home) {
     color: #d8d0b8;
 }
 
-
-/* ALBUM */
-
+/* ALBUM SECTION */
 .album {
-    padding: 100px 10%;
-    background: #201d12;
+    padding: 60px 20px;
     text-align: center;
+    background: #201d12;
 }
 
-.album .heading {
-    font-size: 45px;
+.album h2 {
+    font-size: 35px;
+    color: #f5d76e;
     margin-bottom: 10px;
 }
 
-.album .heading span {
-    color: #f5d76e;
-}
-
-.album-subtitle {
-    color: #ccc;
-    margin-bottom: 40px;
-}
-
 .album-container {
-    columns: 3;
-    column-gap: 20px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 25px;
+    max-width: 1000px;
+    margin: auto;
 }
 
-.album-box {
-    margin-bottom: 20px;
-    overflow: hidden;
+.album-card {
+    background: #d8d0b8;
+    padding: 15px;
     border-radius: 15px;
-    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    transition: transform 0.3s;
 }
 
-.album-box img {
+.album-card:hover {
+    transform: translateY(-5px);
+}
+
+.album-card img {
     width: 100%;
-    display: block;
-    border-radius: 15px;
-    transition: .4s ease;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 10px;
 }
 
-.album-box:hover img {
-    transform: scale(1.05);
-    filter: brightness(80%);
+.album-card h3 {
+    color: #b8860b;
+    margin-top: 15px;
 }
-
-/* CLICKABLE IMAGE POPUP */
-
-.image-popup {
-    display: none;
-    position: fixed;
-    z-index: 9999;
-    inset: 0;
-    background: rgba(0,0,0,.95);
-    justify-content: center;
-    align-items: center;
-    padding: 20px;
-}
-
-.image-popup img {
-    max-width: 90%;
-    max-height: 85vh;
-    object-fit: contain;
-    border-radius: 12px;
-}
-
-.close-popup {
-    position: absolute;
-    top: 20px;
-    right: 30px;
-    color: white;
-    font-size: 45px;
-    cursor: pointer;
-}
-
-@media (max-width: 768px) {
-    .album-container {
-        columns: 2;
-    }
-}
-
-@media (max-width: 480px) {
-    .album-container {
-        columns: 2;
-    }
-}
-
-/* RESPONSIVE */
-
-@media (max-width: 768px) {
-    .album-container {
-        grid-template-columns: repeat(2, 1fr);
-    }
-}
-
-@media (max-width: 480px) {
-    .album-container {
-        grid-template-columns: 1fr;
-    }
+.album-card p {
+    color: #666;
+    font-size: 14px;
 }
 
 /* EDUCATION */
